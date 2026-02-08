@@ -1,0 +1,311 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #111;
+  color: #111;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.panel-wrapper {
+  background: #f3f1e9;
+  border-radius: 8px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 2px #222;
+  max-width: 1100px;
+  width: 100%;
+  padding: 24px 28px 28px;
+}
+
+.panel-header {
+  border-bottom: 2px solid #c4c0b4;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-title {
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-size: 14px;
+}
+
+.panel-subtitle {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.panel-main {
+  display: grid;
+  grid-template-columns: 3fr 1.2fr;
+  gap: 24px;
+}
+
+.voltage-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voltage-block {
+  background: #e7e3d7;
+  border-radius: 4px;
+  padding: 6px 8px 8px;
+  border: 1px solid #c4c0b4;
+}
+
+.voltage-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.danger-label {
+  color: #fff;
+  background: #b30000;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.xxx-label {
+  color: #fff;
+  background: #000;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.switch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* ---------------------------------------------------
+   NEW AUTHENTIC TOGGLE SWITCHES
+--------------------------------------------------- */
+
+.toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-input {
+  display: none;
+}
+
+.toggle-body {
+  width: 22px;
+  height: 48px;
+  background: #d6d3cc;
+  border: 1px solid #888;
+  border-radius: 4px;
+  position: relative;
+  box-shadow:
+    inset 0 2px 3px rgba(0,0,0,0.25),
+    0 1px 0 #fff;
+}
+
+.toggle-handle {
+  width: 6px;
+  height: 22px;
+  background: linear-gradient(to bottom, #eee, #999);
+  border-radius: 3px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  transform-origin: bottom center;
+  bottom: 4px;
+  transition: transform 0.15s ease;
+}
+
+.toggle-input:checked + .toggle-body .toggle-handle {
+  transform: translateX(-50%) rotate(-55deg);
+}
+
+.toggle-label {
+  font-size: 10px;
+  color: #333;
+}
+
+/* ---------------------------------------------------
+   LAMPS
+--------------------------------------------------- */
+
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+  background: #777;
+  box-shadow: 0 0 0 1px #444 inset;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lamp.active {
+  background: #ffcc33;
+  box-shadow:
+    0 0 6px #ffcc33,
+    0 0 12px #ffcc33;
+}
+
+.voltage-block[data-level="danger"] .lamp.active,
+.voltage-block[data-level="xxx"] .lamp.active {
+  background: #ff4444;
+  box-shadow:
+    0 0 6px #ff4444,
+    0 0 12px #ff4444;
+}
+
+/* ---------------------------------------------------
+   SIDE PANEL
+--------------------------------------------------- */
+
+.panel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 1px solid #c4c0b4;
+  padding-left: 18px;
+}
+
+.status-display {
+  background: #e7e3d7;
+  border-radius: 4px;
+  padding: 8px 10px;
+  border: 1px solid #c4c0b4;
+}
+
+.status-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.status-value {
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 18px;
+}
+
+/* ---------------------------------------------------
+   OSCILLOSCOPE
+--------------------------------------------------- */
+
+#oscilloscope {
+  background: #001100;
+  border: 1px solid #0f3;
+  box-shadow: 0 0 8px #0f3;
+}
+
+/* ---------------------------------------------------
+   CONTROLS
+--------------------------------------------------- */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.control-button {
+  border-radius: 4px;
+  border: 1px solid #666;
+  background: #dcd8cf;
+  padding: 8px 10px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.1s ease, transform 0.08s ease, box-shadow 0.08s ease;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.control-button:hover {
+  background: #e7e3d7;
+}
+
+.control-button:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 0 0 #fff inset,
+    0 0 0 rgba(0, 0, 0, 0.25);
+}
+
+.control-button.primary {
+  background: #c93b2b;
+  color: #fff;
+  border-color: #8b2418;
+}
+
+.control-button.primary:hover {
+  background: #d94a3a;
+}
+
+.disclaimer {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #555;
+  margin: 4px 0 0;
+}
+
+/* ---------------------------------------------------
+   BUZZ ANIMATION
+--------------------------------------------------- */
+
+@keyframes buzz {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+.panel-wrapper.buzzing {
+  animation: buzz 0.25s linear;
+}
+
+/* ---------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .panel-main {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-side {
+    border-left: none;
+    border-top: 1px solid #c4c0b4;
+    padding-left: 0;
+    padding-top: 16px;
+  }
+}
