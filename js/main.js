@@ -24,6 +24,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* -------------------------------------------------------
+     AMPLITUDE MAPPING
+  ------------------------------------------------------- */
+
+  function getAmplitude(volts) {
+    volts = Number(volts);
+    if (volts < 75) return 10;
+    if (volts < 195) return 20;
+    if (volts < 315) return 30;
+    if (volts < 375) return 40;
+    return 55;
+  }
+
+
+  /* -------------------------------------------------------
      LAMP CONTROL
   ------------------------------------------------------- */
 
@@ -69,6 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!oscActive) return;
 
     const t = (timestamp - oscStart) / 1000;
+    const volts = selectedToggle ? Number(selectedToggle.dataset.volts) : 0;
+    const amplitude = getAmplitude(volts);
 
     ctx.fillStyle = "#001100";
     ctx.fillRect(0, 0, osc.width, osc.height);
@@ -78,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.beginPath();
 
     for (let x = 0; x < osc.width; x++) {
-      const y = 40 + Math.sin((x / 20) + t * 12) * 20;
+      const y = 40 + Math.sin((x / 20) + t * 12) * amplitude;
       ctx.lineTo(x, y);
     }
 
@@ -86,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(drawOscilloscope);
   }
 
-  function triggerOscilloscope() {
+  function triggerOscilloscope(volts) {
     oscActive = true;
     oscStart = performance.now();
     requestAnimationFrame(drawOscilloscope);
@@ -130,23 +146,27 @@ document.addEventListener("DOMContentLoaded", () => {
   ------------------------------------------------------- */
 
   applyButton.addEventListener("click", () => {
-
     if (!selectedToggle) {
       applyButton.textContent = "SELECT VOLTAGE";
       setTimeout(() => applyButton.textContent = "APPLY SHOCK", 800);
       return;
     }
 
-    // Sound
+    const volts = Number(selectedToggle.dataset.volts);
+
+    // Sound intensity
+    buzzSound.volume = Math.min(1, volts / 450);
     buzzSound.currentTime = 0;
     buzzSound.play();
 
-    // Buzz animation
+    // Buzz animation intensity
+    const duration = 0.15 + volts / 900; // 0.15s → 0.65s
+    panel.style.setProperty("--buzz-duration", `${duration}s`);
     panel.classList.add("buzzing");
-    setTimeout(() => panel.classList.remove("buzzing"), 250);
+    setTimeout(() => panel.classList.remove("buzzing"), duration * 1000);
 
     // Oscilloscope
-    triggerOscilloscope();
+    triggerOscilloscope(volts);
 
     // Button feedback
     applyButton.textContent = "SHOCK APPLIED";
@@ -159,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ------------------------------------------------------- */
 
   resetButton.addEventListener("click", () => {
-    toggles.forEach(t => t.checked = false);
+    toggles.forEach(t => (t.checked = false));
     selectedToggle = null;
     updateDisplay(null);
     clearLamps();
@@ -170,10 +190,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* -------------------------------------------------------
-     TEST BUTTON (simple flash)
+     TEST BUTTON
   ------------------------------------------------------- */
 
   testButton.addEventListener("click", () => {
+    const volts = selectedToggle ? Number(selectedToggle.dataset.volts) : 30;
+
+    triggerOscilloscope(volts);
+
     testButton.textContent = "TESTING...";
     setTimeout(() => {
       testButton.textContent = "TEST";
